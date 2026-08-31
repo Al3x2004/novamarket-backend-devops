@@ -12,7 +12,7 @@ class BackendApplicationTests {
 		String expected = "NovaMarket API está funcionando correctamente.";
 
 		// VARIABLE QUE SE CAMBIA PARA SIMULAR UN ERROR EN EL PIPELINE
-		String actual = "NovaMarket API está funcionando correctamente.";
+		String actual = "Simulación de un error crítico en el código";
 
 		assertEquals(expected, actual, "La API debería responder con el mensaje de éxito");
 	}
