@@ -1,0 +1,43 @@
+name: NovaMarket CI/CD Pipeline
+
+on:
+  push:
+    branches: ["main", "master"] # Se ejecutará al hacer push a main o master
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Checkout del código
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar entorno JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: maven
+
+      - name: 3. Compilar y ejecutar pruebas automatizadas
+        run: mvn -B clean test
+
+  docker-build:
+    needs: build-and-test # Solo se ejecuta si el paso anterior (pruebas) fue exitoso
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Checkout del código
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar JDK 17 para empaquetar
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+
+      - name: 3. Empaquetar la aplicación (Build)
+        run: mvn -B package -DskipTests
+
+      - name: 4. Construir Imagen Docker (Simulación de Staging/Deploy)
+        run: docker build -t novamarket-backend:latest .
